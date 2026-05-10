@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4A6CF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>词库 · SignLang 支持的中国手语词条</title>
+<meta name="description" content="SignLang 内置中国手语（CSL）词库一览。按日常、情感、数字、时间、家庭等分类浏览，支持即时搜索与词条建议提交。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="SignLang 词库 · 中国手语 CSL">
+<meta property="og:description" content="浏览 SignLang 内置的中国手语词条，支持搜索与词条建议提交。">
+<meta property="og:image" content="favicon.svg">
+<style>
+  :root {
+    --bg: #fafbfc;
+    --bg-card: #ffffff;
+    --bg-chip: #f6f8fa;
+    --border: #d0d7de;
+    --border-soft: #e4e7eb;
+    --text: #24292f;
+    --text-soft: #57606a;
+    --text-mute: #6e7781;
+    --accent: #0969da;
+    --brand-start: #4A6CF7;
+    --brand-mid: #8B5CF6;
+    --brand-end: #D851C7;
+    --focus: #4A6CF7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --bg-chip: #21262d;
+      --border: #30363d;
+      --border-soft: #21262d;
+      --text: #e6edf3;
+      --text-soft: #b1bac4;
+      --text-mute: #8b949e;
+      --accent: #58a6ff;
+      --focus: #8B5CF6;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Skip link for screen readers / keyboard users */
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--focus); color: #fff;
+    padding: 10px 16px; border-radius: 0 0 8px 0;
+    text-decoration: none; z-index: 100;
+  }
+  .skip-link:focus { left: 0; }
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .back:hover, .back:focus { text-decoration: underline; outline: none; }
+  header { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border-soft); }
+  h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
+  .meta { color: var(--text-mute); font-size: 14px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 32px 0 14px; display: flex; align-items: center; gap: 8px; }
+  h2 .count { font-size: 13px; color: var(--text-mute); font-weight: 500; }
+  p { font-size: 16px; margin-bottom: 12px; color: var(--text-soft); }
+  a { color: var(--accent); }
+
+  /* Search */
+  .search-wrap {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 14px 0;
+    z-index: 10;
+    margin-bottom: 20px;
+  }
+  .search-box {
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-box input::placeholder { color: var(--text-mute); }
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.18);
+  }
+  .search-box svg {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 20px; height: 20px;
+    color: var(--text-mute);
+    pointer-events: none;
+  }
+  .search-hint {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-mute);
+  }
+
+  /* Category chip nav */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .chips a {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--bg-chip);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .chips a:hover, .chips a:focus {
+    background: var(--focus);
+    color: #fff;
+    border-color: var(--focus);
+    outline: none;
+  }
+
+  /* Word grid */
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .word {
+    padding: 12px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .word .pinyin {
+    display: block;
+    font-size: 12px;
+    color: var(--text-mute);
+    margin-top: 2px;
+    font-family: -apple-system, "SF Mono", Menlo, monospace;
+  }
+  .word:hover {
+    border-color: var(--focus);
+    transform: translateY(-1px);
+  }
+  .word.hidden { display: none; }
+  .category.empty { display: none; }
+  .no-results {
+    display: none;
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-mute);
+    background: var(--bg-card);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    margin: 20px 0;
+  }
+  .no-results.show { display: block; }
+  .no-results .suggest-btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--brand-start) 0%, var(--brand-mid) 55%, var(--brand-end) 100%);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* Suggest box */
+  .suggest-box {
+    background: linear-gradient(135deg, var(--brand-start) 0%, var(--brand-mid) 55%, var(--brand-end) 100%);
+    color: #fff;
+    padding: 24px 28px;
+    border-radius: 14px;
+    margin-top: 40px;
+  }
+  .suggest-box h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
+  .suggest-box p { color: rgba(255,255,255,0.92); margin-bottom: 14px; font-size: 15px; }
+  .suggest-box a {
+    color: #fff;
+    background: rgba(255,255,255,0.2);
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: background 0.15s;
+  }
+  .suggest-box a:hover, .suggest-box a:focus {
+    background: rgba(255,255,255,0.32);
+    outline: none;
+  }
+
+  /* Focus visibility */
+  a:focus-visible, input:focus-visible, button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-soft);
+    color: var(--text-mute);
+    font-size: 14px;
+  }
+
+  @media (max-width: 480px) {
+    main { padding: 32px 18px; }
+    h1 { font-size: 28px; }
+    .word-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<a href="#content" class="skip-link">跳到主内容</a>
+<main id="content">
+  <a href="index.html" class="back" aria-label="返回首页">← Back to SignLang</a>
+
+  <header>
+    <h1>词库 · Vocabulary</h1>
+    <p class="meta">SignLang 内置的中国手语（CSL）词条。实时搜索，找不到可一键建议。</p>
+  </header>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <label for="search" class="visually-hidden" style="position:absolute;left:-9999px;">搜索词条</label>
+      <input
+        type="search"
+        id="search"
+        placeholder="搜词条，例如：你好 / 谢谢 / 吃饭"
+        autocomplete="off"
+        aria-label="搜索词条"
+      >
+    </div>
+    <p class="search-hint" id="count-hint" aria-live="polite">共 <span id="total-count">0</span> 个词条</p>
+  </div>
+
+  <nav class="chips" aria-label="分类跳转">
+    <a href="#cat-greetings">问候</a>
+    <a href="#cat-daily">日常</a>
+    <a href="#cat-emotion">情感</a>
+    <a href="#cat-family">家庭</a>
+    <a href="#cat-numbers">数字</a>
+    <a href="#cat-time">时间</a>
+    <a href="#cat-food">饮食</a>
+    <a href="#cat-place">地点</a>
+    <a href="#cat-action">动作</a>
+    <a href="#cat-emergency">紧急</a>
+  </nav>
+
+  <div id="no-results" class="no-results" role="status">
+    <p>没找到 "<span id="kw"></span>" 这个词条。</p>
+    <a id="suggest-link" class="suggest-btn" href="mailto:mozitao999@gmail.com?subject=%5BSignLang%5D%20%E8%AF%8D%E6%9D%A1%E5%BB%BA%E8%AE%AE">📮 建议添加这个词</a>
+  </div>
+
+  <section class="category" id="cat-greetings" data-cat="问候">
+    <h2>👋 问候 Greetings <span class="count"></span></h2>
+    <div class="word-grid">
+      <div class="word" data-name="你好">你好<span class="pinyin">nǐ hǎo</span></div>
+      <div class="word" data-name="您好">您好<span class="pinyin">nín hǎo</span></div>
+      <div class="word" data-name="再见">再见<span class="pinyin">zài jiàn</span></div>
+      <div class="word" data-name="谢谢">谢谢<span class="pinyin">xiè xie</span></div>
+      <div class="word" data-name="不客气">不客气<span class="pinyin">bù kè qi</span></div>
+      <div class="word" data-name="对不起">对不起<span class="pinyin">duì bù qǐ</span></div>
+      <div class="word" data-name="没关系">没关系<span class="pinyin">méi guān xi</span></div>
+      <div class="word" data-name="早上好">早上好<span class="pinyin">zǎo shang hǎo</span></div>
+      <div class="word" data-name="晚安">晚安<span class="pinyin">wǎn ān</span></div>
+      <div class="word" data-name="欢迎">欢迎<span class="pinyin">huān yíng</span></div>
+    </div>
+  </section>
+
+  <section class="category" id="cat-daily" data-cat="日常">
+    <h2>☀️ 日常 Daily <span class="count"></span></h2>
+    <div class="word-grid">
+      <div class="word" data-name="是">是<span class="pinyin">shì</span></div>
+      <div class="word" data-name="不是">不是<span class="pinyin">bù shì</span></div>
+      <div class="word" data-name="好">好<span class="pinyin">hǎo</span></div>
+      <div class="word" data-name="不好">不好<span class="pinyin">bù hǎo</span></div>
+      <div class="word" data-name="可以">可以<span class="pinyin">kě yǐ</span></div>
+      <div class="word" data-name="不可以">不可以<span class="pinyin">bù kě yǐ</span></div>
+      <div class="word" data-name="我">我<span class="pinyin">wǒ</span></div>
+      <div class="word" data-name="你">你<span class="pinyin">nǐ</span></div>
+      <div class="word" data-name="他">他<span class="pinyin">tā</span></div>
+      <div class="word" data-name="她">她<span class="pinyin">tā</span></div>
+      <div class="word" data-name="什么">什么<span class="pinyin">shén me</span></div>
+      <div class="word" data-name="为什么">为什么<span class="pinyin">wèi shén me</span></div>
+      <div class="word" data-name="怎么">怎么<span class="pinyin">zěn me</span></div>
+      <div class="word" data-name="多少">多少<span class="pinyin">duō shǎo</span></div>
+    </div>
+  </section>
+
+  <section class="category" id="cat-emotion" data-cat="情感">
+    <h2>❤️ 情感 Emotion <span class="count"></span></h2>
+    <div class="word-grid">
+      <div class="word" data-name="高兴">高兴<span class="pinyin">gāo xìng</span></div>
+      <div class="word" data-name="开心">开心<span class="pinyin">kāi xīn</span></div>
+      <div class="word" data-name="难过">难过<span class="pinyin">nán guò</span></div>
+      <div class="word" data-name="生气">生气<span class="pinyin">shēng qì</span></div>
+      <div class="word" data-name="害怕">害怕<span class="pinyin">hài pà</span></div>
+      <div class="word" data-name="喜欢">喜欢<span class="pinyin">xǐ huan</span></div>
+      <div class="word" data-name="爱">爱<span class="pinyin">ài</span></div>
+      <div class="word" data-name="想">想<span class="pinyin">xiǎng</span></div>
+      <div class="word" data-name="累">累<span class="pinyin">lèi</span></div>
+    </div>
+  </section>
+
+  <section class="category" id="cat-family" data-cat="家庭">
+    <h2>👨‍👩‍👧 家庭 Family <span class="count"></span></h2>
+    <div class="word-grid">
+      <div class="word" data-name="爸爸">爸爸<span class="pinyin">bà ba</span></div>
+      <div class="word" data-name="妈妈">妈妈<span class="pinyin">mā ma</span></div>
+      <div class="word" data-name="哥哥">哥哥<span class="pinyin">gē ge</span></div>
+      <div class="word" data-name="姐姐">姐姐<span class="pinyin">jiě jie</span></div>
+      <div class="word" data-name="弟弟">弟弟<span class="pinyin">dì di</span></div>
+      <div class="word" data-name="妹妹">妹妹<span class="pinyin">mèi mei</span></div>
+      <div class="word" data-name="爷爷">爷爷<span class="pinyin">yé ye</span></div>
+      <div class="word" data-name="奶奶">奶奶<span class="pinyin">nǎi nai</span></div>
+      <div class="word" data-name="朋友">朋友<span class="pinyin">péng you</span></div>
+      <div class="word" data-name="老师">老师<span class="pinyin">lǎo shī</span></div>
+      <div class="word" data-name="医生">医生<span class="pinyin">yī shēng</span></div>
+    </div>
+  </section>
+
+  <section class="category" id="cat-numbers" data-cat="数字">
+    <h2>🔢 数字 Numbers <span class="count"></span></h2>
+    <div class="word-grid">
+      <div class="word" data-name="零">零<span class="pinyin">líng · 0</span></div>
+      <div class="word" data-name="一">一<span class="pinyin">yī · 1</span></div>
+      <div class="word" data-name="二">二<span class="pinyin">èr · 2</span></div>
+      <div class="word" data-name="三">三<span class="pinyin">sān · 3</span></div>
+      <div class="word" data-name="四">四<span class="pinyin">sì · 4</span></div>
+      <div class="word" data-name="五">五<span class="pinyin">wǔ · 5</span></div>
+      <div class="word" data-name="六">六<span class="pinyin">liù · 6</span></div>
+      <div class="word" data-name="七">七<span class="pinyin">qī · 7</span></div>
+      <div class="word" data-name="八">八<span class="pinyin">bā · 8</span></div>
+      <div class="word" data-name="九">九<span class="pinyin">jiǔ · 9</span></div>
+      <div class="word" data-name="十">十<span class="pinyin">shí · 10</span></div>
+      <div class="word" data-name="百">百<span class="pinyin">bǎi · 100</span></div>
+      <div class="word" data-name="千">千<span class="pinyin">qiān · 1000</span></div>
+      <div class="word" data-name="万">万<span class="pinyin">wàn · 10000</span></div>
+    </div>
+  </section>
+
+  <section class="category" id="cat-time" data-cat="时间">
+    <h2>⏰ 时间 Time <span class="count"></span></h2>
+    <div class="word-grid">
+      <div class="word" data-name="今天">今天<span class="pinyin">jīn tiān</span></div>
+      <div class="word" data-name="明天">明天<span class="pinyin">míng tiān</span></div>
+      <div class="word" data-name="昨天">昨天<span class="pinyin">zuó tiān</span></div>
+      <div class="word" data-name="现在">现在<span class="pinyin">xiàn zài</span></div>
+      <div class="word" data-name="早上">早上<span class="pinyin">zǎo shang</span></div>
+      <div class="word" data-name="中午">中午<span class="pinyin">zhōng wǔ</span></div>
+      <div class="word" data-name="下午">下午<span class="pinyin">xià wǔ</span></div>
+      <div class="word" data-name="晚上">晚上<span class="pinyin">wǎn shang</span></div>
+      <div class="word" data-name="星期">星期<span class="pinyin">xīng qī</span></div>
+      <div class="word" data-name="月">月<span class="pinyin">yuè</span></div>
+      <div class="word" data-name="年">年<span class="pinyin">nián</span></div>
+    </div>
+  </section>
+
+  <section class="category" id="cat-food" data-cat="饮食">
+    <h2>🍚 饮食 Food &amp; Drink <span class="count"></span></h2>
+    <div class="word-grid">
+      <div class="word" data-name="吃">吃<span class="pinyin">chī</span></div>
+      <div class="word" data-name="喝">喝<span class="pinyin">hē</span></div>
+      <div class="word" data-name="吃饭">吃饭<span class="pinyin">chī fàn</span></div>
+      <div class="word" data-name="水">水<span class="pinyin">shuǐ</span></div>
+      <div class="word" data-name="茶">茶<span class="pinyin">chá</span></div>
+      <div class="word" data-name="米饭">米饭<span class="pinyin">mǐ fàn</span></div>
+      <div class="word" data-name="面条">面条<span class="pinyin">miàn tiáo</span></div>
+      <div class="word" data-name="肉">肉<span class="pinyin">ròu</span></div>
+      <div class="word" data-name="菜">菜<span class="pinyin">cài</span></div>
+      <div class="word" data-name="水果">水果<span class="pinyin">shuǐ guǒ</span></div>
+      <div class="word" data-name="好吃">好吃<span class="pinyin">hǎo chī</span></div>
+    </div>
+  </section>
+
+  <section class="category" id="cat-place" data-cat="地点">
+    <h2>📍 地点 Places <span class="count"></span></h2>
+    <div class="word-grid">
+      <div class="word" data-name="家">家<span class="pinyin">jiā</span></div>
+      <div class="word" data-name="学校">学校<span class="pinyin">xué xiào</span></div>
+      <div class="word" data-name="医院">医院<span class="pinyin">yī yuàn</span></div>
+      <div class="word" data-name="公司">公司<span class="pinyin">gōng sī</span></div>
+      <div class="word" data-name="商店">商店<span class="pinyin">shāng diàn</span></div>
+      <div class="word" data-name="厕所">厕所<span class="pinyin">cè suǒ</span></div>
+      <div class="word" data-name="车站">车站<span class="pinyin">chē zhàn</span></div>
+      <div class="word" data-name="银行">银行<span class="pinyin">yín háng</span></div>
+    </div>
+  </section>
+
+  <section class="category" id="cat-action" data-cat="动作">
+    <h2>🏃 动作 Actions <span class="count"></span></h2>
+    <div class="word-grid">
+      <div class="word" data-name="去">去<span class="pinyin">qù</span></div>
+      <div class="word" data-name="来">来<span class="pinyin">lái</span></div>
+      <div class="word" data-name="走">走<span class="pinyin">zǒu</span></div>
+      <div class="word" data-name="跑">跑<span class="pinyin">pǎo</span></div>
+      <div class="word" data-name="看">看<span class="pinyin">kàn</span></div>
+      <div class="word" data-name="听">听<span class="pinyin">tīng</span></div>
+      <div class="word" data-name="说">说<span class="pinyin">shuō</span></div>
+      <div class="word" data-name="工作">工作<span class="pinyin">gōng zuò</span></div>
+      <div class="word" data-name="学习">学习<span class="pinyin">xué xí</span></div>
+      <div class="word" data-name="休息">休息<span class="pinyin">xiū xi</span></div>
+      <div class="word" data-name="睡觉">睡觉<span class="pinyin">shuì jiào</span></div>
+    </div>
+  </section>
+
+  <section class="category" id="cat-emergency" data-cat="紧急">
+    <h2>🚨 紧急 Emergency <span class="count"></span></h2>
+    <div class="word-grid">
+      <div class="word" data-name="帮助">帮助<span class="pinyin">bāng zhù</span></div>
+      <div class="word" data-name="救命">救命<span class="pinyin">jiù mìng</span></div>
+      <div class="word" data-name="警察">警察<span class="pinyin">jǐng chá</span></div>
+      <div class="word" data-name="医生">医生<span class="pinyin">yī shēng</span></div>
+      <div class="word" data-name="疼">疼<span class="pinyin">téng</span></div>
+      <div class="word" data-name="生病">生病<span class="pinyin">shēng bìng</span></div>
+      <div class="word" data-name="危险">危险<span class="pinyin">wēi xiǎn</span></div>
+      <div class="word" data-name="小心">小心<span class="pinyin">xiǎo xīn</span></div>
+    </div>
+  </section>
+
+  <div class="suggest-box">
+    <h3>没找到你要的词？</h3>
+    <p>SignLang 会持续扩充词库。告诉我们你想要的词条，我们会优先录制。</p>
+    <a href="mailto:mozitao999@gmail.com?subject=%5BSignLang%5D%20%E8%AF%8D%E6%9D%A1%E5%BB%BA%E8%AE%AE&body=%E6%88%91%E5%B8%8C%E6%9C%9B%E6%B7%BB%E5%8A%A0%E4%BB%A5%E4%B8%8B%E8%AF%8D%E6%9D%A1%EF%BC%9A%0A%0A1.%20%0A2.%20%0A3.%20%0A%0A%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A">📮 提交词条建议 · Suggest words</a>
+  </div>
+
+  <footer>
+    <p>© 2026 SignLang · <a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></p>
+    <p style="margin-top: 8px; font-size: 13px;">注：词库会随 App 版本更新。本页展示的是当前稳定版已收录的核心词条。</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    const input = document.getElementById('search');
+    const totalCount = document.getElementById('total-count');
+    const noResults = document.getElementById('no-results');
+    const kw = document.getElementById('kw');
+    const suggestLink = document.getElementById('suggest-link');
+    const allWords = Array.from(document.querySelectorAll('.word'));
+    const categories = Array.from(document.querySelectorAll('.category'));
+
+    // Initialize counts
+    totalCount.textContent = allWords.length;
+    categories.forEach(cat => {
+      const count = cat.querySelectorAll('.word').length;
+      const span = cat.querySelector('.count');
+      if (span) span.textContent = `(${count})`;
+    });
+
+    function normalize(s) {
+      return (s || '').toString().trim().toLowerCase();
+    }
+
+    let debounce;
+    input.addEventListener('input', function () {
+      clearTimeout(debounce);
+      debounce = setTimeout(() => filter(input.value), 60);
+    });
+
+    function filter(q) {
+      const query = normalize(q);
+      let visible = 0;
+
+      allWords.forEach(w => {
+        const name = normalize(w.dataset.name);
+        const pinyin = normalize(w.querySelector('.pinyin')?.textContent);
+        const match = !query || name.includes(query) || pinyin.includes(query);
+        w.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+
+      categories.forEach(cat => {
+        const anyVisible = cat.querySelectorAll('.word:not(.hidden)').length > 0;
+        cat.classList.toggle('empty', !anyVisible);
+      });
+
+      totalCount.textContent = visible;
+
+      if (query && visible === 0) {
+        kw.textContent = q;
+        noResults.classList.add('show');
+        const subject = encodeURIComponent(`[SignLang] 词条建议：${q}`);
+        const body = encodeURIComponent(`我希望添加词条：${q}\n\n使用场景：\n`);
+        suggestLink.href = `mailto:mozitao999@gmail.com?subject=${subject}&body=${body}`;
+      } else {
+        noResults.classList.remove('show');
+      }
+    }
+  })();
+</script>
+</body>
+</html>

@@ -3,36 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4A6CF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <title>Support · SignLang 支持</title>
+<meta name="description" content="SignLang 常见问题、使用帮助与联系方式。针对中国手语（CSL）App 的用户支持页。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SignLang 支持 · Support">
+<meta property="og:description" content="SignLang 常见问题、使用帮助与联系方式。">
+<meta property="og:image" content="favicon.svg">
 <style>
+  :root {
+    --bg: #fafbfc;
+    --bg-card: #fff;
+    --border: #d0d7de;
+    --border-soft: #e4e7eb;
+    --text: #24292f;
+    --text-soft: #57606a;
+    --text-mute: #6e7781;
+    --accent: #0969da;
+    --focus: #4A6CF7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --border-soft: #21262d;
+      --text: #e6edf3;
+      --text-soft: #b1bac4;
+      --text-mute: #8b949e;
+      --accent: #58a6ff;
+      --focus: #8B5CF6;
+    }
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #fafbfc;
-    color: #24292f;
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--focus); color: #fff;
+    padding: 10px 16px; border-radius: 0 0 8px 0;
+    text-decoration: none; z-index: 100;
+  }
+  .skip-link:focus { left: 0; }
   main {
     max-width: 720px;
     margin: 0 auto;
     padding: 48px 28px;
   }
-  header { margin-bottom: 36px; padding-bottom: 20px; border-bottom: 1px solid #e4e7eb; }
+  header { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border-soft); }
   h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
-  .meta { color: #6e7781; font-size: 14px; }
+  .meta { color: var(--text-mute); font-size: 14px; }
   h2 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; }
   p, li { margin-bottom: 10px; font-size: 16px; }
   ul { padding-left: 24px; margin-bottom: 14px; }
-  a { color: #0969da; }
+  a { color: var(--accent); }
+
+  /* Quick-jump chips */
+  .chips {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px;
+  }
+  .chips a {
+    padding: 6px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .chips a:hover, .chips a:focus {
+    background: var(--focus); color: #fff; border-color: var(--focus);
+    outline: none;
+  }
+
   .card {
-    background: #fff;
-    border: 1px solid #d0d7de;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 22px 24px;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
-  .card h3 { margin-bottom: 6px; font-size: 17px; }
-  .card p { margin-bottom: 0; color: #57606a; font-size: 15px; }
+  .card h3 { margin-bottom: 6px; font-size: 17px; color: var(--text); }
+  .card p { margin-bottom: 0; color: var(--text-soft); font-size: 15px; }
+
+  details.card summary {
+    font-weight: 600;
+    font-size: 17px;
+    cursor: pointer;
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  details.card summary::-webkit-details-marker { display: none; }
+  details.card summary::after {
+    content: "+";
+    font-size: 22px;
+    color: var(--text-mute);
+    transition: transform 0.2s;
+  }
+  details.card[open] summary::after { content: "−"; }
+  details.card[open] summary { margin-bottom: 10px; }
+
   .contact-box {
     background: linear-gradient(135deg, #4A6CF7 0%, #8B5CF6 100%);
     color: #fff;
@@ -41,61 +119,112 @@
     margin-top: 28px;
   }
   .contact-box a { color: #fff; font-weight: 600; }
-  .back { display: inline-block; margin-bottom: 24px; color: #0969da; text-decoration: none; font-size: 14px; }
-  .back:hover { text-decoration: underline; }
-  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #e4e7eb; color: #6e7781; font-size: 14px; }
+  .contact-actions {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;
+  }
+  .contact-actions a {
+    display: inline-block;
+    padding: 10px 18px;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+  .contact-actions a:hover, .contact-actions a:focus {
+    background: rgba(255,255,255,0.32); outline: none;
+  }
+
+  .back { display: inline-block; margin-bottom: 24px; color: var(--accent); text-decoration: none; font-size: 14px; }
+  .back:hover, .back:focus { text-decoration: underline; outline: none; }
+  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border-soft); color: var(--text-mute); font-size: 14px; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px;
+  }
 </style>
 </head>
 <body>
-<main>
-  <a href="index.html" class="back">← Back to SignLang</a>
+<a href="#content" class="skip-link">跳到主内容</a>
+<main id="content">
+  <a href="index.html" class="back" aria-label="返回首页">← Back to SignLang</a>
 
   <header>
     <h1>SignLang 支持 · Support</h1>
     <p class="meta">如果您在使用 SignLang 时遇到问题，这里有一些答案和联系方式。</p>
   </header>
 
-  <h2>常见问题 · FAQ</h2>
+  <nav class="chips" aria-label="快速跳转">
+    <a href="#faq">常见问题</a>
+    <a href="vocabulary.html">词库</a>
+    <a href="#contact">联系我们</a>
+    <a href="privacy.html">隐私政策</a>
+  </nav>
 
-  <div class="card">
-    <h3>为什么说中文识别不到？</h3>
+  <h2 id="faq">常见问题 · FAQ</h2>
+
+  <details class="card" open>
+    <summary>为什么说中文识别不到？</summary>
     <p>请在 iOS「设置」→「隐私与安全」→「麦克风」和「语音识别」中，确认 SignLang 已开启权限。首次启动时也会弹窗请求授权。</p>
-  </div>
+  </details>
 
-  <div class="card">
-    <h3>词条匹配不到手语视频？</h3>
-    <p>当前版本词库覆盖常用词汇，未匹配到时会显示「暂未匹配到手语词」。您可以在「手语播放」页点击「导入素材」录制/选择自己的视频并绑定词条。</p>
-  </div>
+  <details class="card">
+    <summary>词条匹配不到手语视频？</summary>
+    <p>当前版本词库覆盖常用词汇，未匹配到时会显示「暂未匹配到手语词」。您可以：</p>
+    <ul>
+      <li>查看<a href="vocabulary.html">词库页</a>确认是否已收录</li>
+      <li>在「手语播放」页点击「导入素材」录制/选择自己的视频并绑定词条</li>
+      <li>通过下方邮箱<a href="mailto:mozitao999@gmail.com?subject=%5BSignLang%5D%20%E8%AF%8D%E6%9D%A1%E5%BB%BA%E8%AE%AE">提交词条建议</a></li>
+    </ul>
+  </details>
 
-  <div class="card">
-    <h3>离线识别慢？</h3>
+  <details class="card">
+    <summary>离线识别慢？</summary>
     <p>离线模式使用 Whisper Tiny 模型，首次加载需 2–3 秒，之后会缓存。iPhone 14 或更新机型体验最佳。</p>
-  </div>
+  </details>
 
-  <div class="card">
-    <h3>SignLang 演示的是哪种手语？</h3>
+  <details class="card">
+    <summary>SignLang 演示的是哪种手语？</summary>
     <p><strong>中国手语（CSL）</strong>，即中国大陆聋人社区使用的手语系统。本应用不演示美国手语 ASL、香港手语 HKSL、台湾手语 TSL 等其他手语系统。</p>
-  </div>
+  </details>
 
-  <div class="card">
-    <h3>我的自定义视频丢了？</h3>
+  <details class="card">
+    <summary>我的自定义视频丢了？</summary>
     <p>自定义素材存储在应用沙盒内。卸载应用会一并删除。开启 iCloud 备份可随设备备份一并恢复。请勿删除应用以免数据丢失。</p>
-  </div>
+  </details>
 
-  <div class="card">
-    <h3>Is this American Sign Language (ASL)?</h3>
+  <details class="card">
+    <summary>如何反馈 bug 或提建议？</summary>
+    <p>请发邮件到 <a href="mailto:mozitao999@gmail.com?subject=%5BSignLang%5D%20%E5%8F%8D%E9%A6%88%2FBug%E6%8A%A5%E5%91%8A&body=%E8%AE%BE%E5%A4%87%E5%9E%8B%E5%8F%B7%EF%BC%9A%0AiOS%20%E7%89%88%E6%9C%AC%EF%BC%9A%0ASignLang%20%E7%89%88%E6%9C%AC%EF%BC%9A%0A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A%0A%E5%A4%8D%E7%8E%B0%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A1.%20%0A2.%20%0A3.%20">mozitao999@gmail.com</a>。附上以下信息能帮助我们更快定位问题：</p>
+    <ul>
+      <li>设备型号（如 iPhone 14 Pro）</li>
+      <li>iOS 版本与 SignLang 版本</li>
+      <li>问题描述与复现步骤</li>
+      <li>相关截图或屏幕录像（可选）</li>
+    </ul>
+  </details>
+
+  <details class="card">
+    <summary>Is this American Sign Language (ASL)?</summary>
     <p>No. SignLang teaches <strong>Chinese Sign Language (CSL)</strong>, used by the Deaf community in Mainland China. It is a separate sign language from ASL, with different handshapes, grammar, and vocabulary. If you're looking for ASL resources, please search for ASL-specific apps.</p>
-  </div>
+  </details>
 
-  <h2>联系我们 · Contact</h2>
+  <h2 id="contact">联系我们 · Contact</h2>
   <div class="contact-box">
     <p>遇到本页未涵盖的问题？或想反馈词条建议、报告 bug？</p>
     <p style="margin-top: 12px; font-size: 17px;">📧 <a href="mailto:mozitao999@gmail.com">mozitao999@gmail.com</a></p>
-    <p style="margin-top: 8px; font-size: 14px; opacity: 0.92;">We usually reply within 48 hours · 通常 48 小时内回复</p>
+    <div class="contact-actions">
+      <a href="mailto:mozitao999@gmail.com?subject=%5BSignLang%5D%20%E8%AF%8D%E6%9D%A1%E5%BB%BA%E8%AE%AE">📮 词条建议</a>
+      <a href="mailto:mozitao999@gmail.com?subject=%5BSignLang%5D%20Bug%20%E6%8A%A5%E5%91%8A">🐞 Bug 报告</a>
+      <a href="mailto:mozitao999@gmail.com?subject=%5BSignLang%5D%20%E5%8A%9F%E8%83%BD%E5%BB%BA%E8%AE%AE">💡 功能建议</a>
+    </div>
+    <p style="margin-top: 12px; font-size: 14px; opacity: 0.92;">We usually reply within 48 hours · 通常 48 小时内回复</p>
   </div>
 
   <footer>
-    <p>© 2026 SignLang · <a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></p>
+    <p>© 2026 SignLang · <a href="index.html">Home</a> · <a href="vocabulary.html">词库</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 </main>
 </body>
